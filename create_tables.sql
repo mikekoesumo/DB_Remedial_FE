@@ -1,3 +1,4 @@
+```sql
 USE lms_database;
 
 -- ===============================
@@ -74,9 +75,8 @@ CREATE TABLE Enrollment (
         ON UPDATE CASCADE
 );
 
-
 -- ===============================
--- SESSION (Course Content)
+-- SESSION
 -- ===============================
 CREATE TABLE Session (
     sessionID INT AUTO_INCREMENT PRIMARY KEY,
@@ -84,13 +84,28 @@ CREATE TABLE Session (
     sessionTitle VARCHAR(200) NOT NULL,
     sessionDate DATE NOT NULL,
     sessionTime TIME NOT NULL,
-    contentLink TEXT,
 
     FOREIGN KEY (courseID) REFERENCES Course(courseID)
         ON DELETE CASCADE
         ON UPDATE CASCADE
 );
 
+-- ===============================
+-- CONTENT
+-- ===============================
+CREATE TABLE Content (
+    contentID INT AUTO_INCREMENT PRIMARY KEY,
+    sessionID INT NOT NULL,
+    contentLink TEXT NOT NULL,
+
+    FOREIGN KEY (sessionID) REFERENCES Session(sessionID)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
+-- ===============================
+-- TRIGGERS
+-- ===============================
 DROP TRIGGER IF EXISTS create_student_after_user;
 DROP TRIGGER IF EXISTS create_instructor_after_user;
 
@@ -117,3 +132,4 @@ BEGIN
 END$$
 
 DELIMITER ;
+```
