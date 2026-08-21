@@ -1,4 +1,3 @@
-```sql
 USE lms_database;
 
 -- ===============================
@@ -132,4 +131,4 @@ BEGIN
 END$$
 
 DELIMITER ;
-```
+
